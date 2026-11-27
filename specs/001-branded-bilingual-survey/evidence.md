@@ -1,5 +1,7 @@
 # Evidence: 001-branded-bilingual-survey (Validation tester, FLOW_ID flow_20261104054147_a47ead)
 
+> **Harness not retained.** The `node scratch/tester/*.cjs` commands below ran from a local, git-ignored `scratch/` harness. `scratch/` holds temporary files only and is not kept in the repo, so those scripts no longer exist. The durable record is the artifacts in `evidence/` and the verification notes in `notes-milestone-2.md`.
+
 | Acceptance criterion | Flow name | Command | Exit code | Artifact path(s) | Commit SHA |
 |---|---|---|---|---|---|
 | SC-006/SC-008 static checks | S1 validate.sh | ./scripts/validate.sh | 0 | specs/001-branded-bilingual-survey/evidence/validate.txt | c8e7968d8e3c8606b059ef08dd04ceaa3d905ab8 |

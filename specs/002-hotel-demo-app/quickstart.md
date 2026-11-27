@@ -5,7 +5,7 @@ This guide sets up the demo and walks through it by hand. It follows the plan's 
 ## Prerequisites
 
 - Docker running, the shared Caddy up (`http://hotelsurvey.localhost` resolves), Python 3, and Chrome with DevTools device emulation.
-- `.env` in the checkout you run from. A worktree has no `.env`, because it is git-ignored. Copy it from the main checkout and never commit it: `cp ../../../hotelSurvey/.env .` (adjust the path).
+- `.env` in the checkout you run from. A worktree has no `.env`, because it is git-ignored. Copy it from the main checkout and never commit it: `cp <main-checkout>/.env .` — the main checkout is `hotelKowsar/surveyApp`, so from a worktree nested under it that is `cp ../../../surveyApp/.env .` (adjust the depth to your worktree).
 - The survey `420001` is imported and active (spec 001 quickstart §3). If an import gave it another ID, change `SURVEY_URL` in `app/js/app.js` and the `--survey-id` defaults (research R-18).
 
 > **Shared stack.** `docker-compose.yml` names the project `hotel-survey`. When you run `docker compose up -d` from a worktree, the existing containers are recreated with **that worktree's** files (same database). When you're done testing, run `docker compose up -d` from the main checkout to switch back.

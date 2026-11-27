@@ -68,4 +68,4 @@ T084 (manual Chrome walkthrough) is for human UAT. It is pending, not a failure.
 - D-1 to D-4 as listed in the prior evidence and plan: base survey language is `en` with `fa` additional (Persian path redirects once to `?lang=fa`); dashboard page polls every 3 s (supersedes the 5 s in plan.md and the ~10 s in spec A-04; SC-006 still met); job uses three read-only `docker compose exec` sessions per cycle; Persian copy is proposed pending review (R11).
 - TF-D1 empty-table branch skipped live (table not empty, 193+ rows); the shared database is never emptied. Covered by the stub unit test TF_D1_EmptyTable.
 - Test runs added rows to the shared `lime_survey_420001` table (including 2 completed rows from the C3 thank-you check). Nothing was deleted. The operator may wish to reset demo data before a demo.
-- Harness scripts are in `scratch/tester/` (git-ignored). Application code and tasks.md were not modified.
+- Harness scripts ran from a local, git-ignored `scratch/tester/` and were not retained (`scratch/` holds temporary files only). Application code and tasks.md were not modified.
