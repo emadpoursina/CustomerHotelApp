@@ -64,7 +64,7 @@ services:
       - ./limesurvey/themes/hotel-classic:/var/www/html/upload/themes/survey/hotel-classic:ro
       # Static demo app (demo PRD §4), served by the same Apache.
       - ./app:/var/www/html/app:ro
-    # Published on the host loopback only: Caddy (host service) proxies to 127.0.0.1:8090.
+    # Published on the host loopback only: the host reverse proxy (local Caddy, production nginx) proxies to 127.0.0.1:8090.
     # Loopback binding keeps the container port out of UFW's blind spot (Docker DNAT bypasses UFW).
     # The martialblog image's Apache listens on 8080 (see /etc/apache2/ports.conf), not 80.
     ports:

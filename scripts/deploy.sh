@@ -10,7 +10,7 @@
 #   DEPLOY_PATH=/opt/hotel-survey        project directory on the server (must hold its own .env)
 #   DEPLOY_PORT=22                       optional SSH port
 #
-# The production host and domain are still open (docs/decisions.md section 2).
+# Production: root@5.78.56.150:/opt/hotel-survey, https://kowsarsurvey.emadpoursina.me (docs/deployment.md).
 # Usage: ./scripts/deploy.sh   (or: make deploy)
 set -euo pipefail
 cd "$(dirname "$0")/.."
