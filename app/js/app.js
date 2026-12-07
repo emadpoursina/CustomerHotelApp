@@ -87,7 +87,7 @@
     top.innerHTML =
       '<header class="hs-appbar">' +
         '<button class="hs-icon-btn" id="hs-menu" type="button" aria-controls="hs-drawer" aria-expanded="' + (drawerWasOpen ? 'true' : 'false') + '" aria-label="' + T('menu') + '">' + icon('menu') + '</button>' +
-        '<h1 class="hs-title"><span class="hs-mark">' + icon('mark') + '</span><span class="hs-title-text">' + T({ home: 'title.home', nearby: 'title.nearby', rate: 'title.rate', dash: 'title.dash', inbox: 'title.inbox', stories: 'title.stories' }[state.route] || '') + '</span></h1>' +
+        '<h1 class="hs-title"><span class="hs-mark">' + icon('mark') + '</span><span class="hs-title-text">' + T({ home: 'title.home', nearby: 'title.nearby', rate: 'title.rate', dash: 'title.dash', inbox: 'title.inbox', stories: 'title.stories', health: 'title.health' }[state.route] || '') + '</span></h1>' +
         '<a class="hs-icon-btn" href="/app/inbox.html" aria-label="' + T('notifications') + '"' + cur('inbox') + '>' + icon('bell') + '<span class="hs-dot"></span></a>' +
       '</header>';
 
@@ -104,6 +104,7 @@
           '<a class="hs-d-item" href="' + SURVEY_URL + '"' + cur('rate') + '>' + icon('star') + T('title.rate') + '</a>' +
           '<a class="hs-d-item" href="/app/nearby.html"' + cur('nearby') + '>' + icon('pin') + T('tab.nearby') + '</a>' +
           '<a class="hs-d-item" href="/app/dashboard.html"' + cur('dash') + '>' + icon('chart') + T('tab.dash') + '</a>' +
+          '<a class="hs-d-item" href="/app/health.html"' + cur('health') + '>' + icon('walk') + T('tab.health') + '</a>' +
           '<a class="hs-d-item" href="/app/stories.html"' + cur('stories') + '>' + icon('grid') + T('tab.stories') + '</a>' +
           '<div class="hs-d-sep"></div>' +
           '<button class="hs-d-item" type="button" data-soon>' + icon('bed') + T('d.mystay') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
@@ -126,7 +127,7 @@
         '<a class="hs-tab" href="/app/nearby.html"' + cur('nearby') + '>' + icon('pin') + T('tab.nearby') + '</a>' +
         '<a class="hs-tab hs-tab-center" href="' + SURVEY_URL + '"' + cur('rate') + '><span class="hs-bubble">' + icon('star') + '</span>' + T('tab.rate') + '</a>' +
         '<a class="hs-tab" href="/app/dashboard.html"' + cur('dash') + '>' + icon('chart') + T('tab.dash') + '</a>' +
-        '<a class="hs-tab" href="/app/stories.html"' + cur('stories') + '>' + icon('grid') + T('tab.stories') + '</a>' +
+        '<a class="hs-tab" href="/app/health.html"' + cur('health') + '>' + icon('walk') + T('tab.health') + '</a>' +
       '</nav>' +
       '<div class="hs-toast" id="hs-toast" role="status" aria-live="polite" data-soon-text="' + T('soon') + '">' + icon('info') + '<span class="hs-toast-text"></span></div>';
 

@@ -1334,8 +1334,102 @@ a.app-rate {
   display: none;
 }
 
+/* ---- Health (demo step counter) ---- */
+.app-health {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+}
+.app-health h2 {
+  font-size: 20px;
+}
+:lang(fa) .app-health h2 {
+  font-size: var(--size-h3);
+}
+.app-health-ring {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-primary) var(--health-pct, 0%), color-mix(in srgb, var(--color-border) 80%, transparent) 0);
+  display: grid;
+  place-items: center;
+}
+.app-health-inner {
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.app-health-inner b {
+  font-family: var(--font-heading-latin);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--color-primary);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+:lang(fa) .app-health-inner b {
+  font-family: var(--font-heading-fa);
+  font-size: 28px;
+}
+.app-health-inner span {
+  font-size: var(--size-support);
+  color: var(--color-text-muted);
+}
+.app-confetti {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  overflow: hidden;
+}
+.app-confetti i {
+  position: absolute;
+  top: 28%;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  margin-inline-start: -5px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  animation: app-confetti-fall 2.4s ease-out forwards;
+  animation-delay: var(--d, 0s);
+}
+.app-confetti i:nth-child(3n) {
+  background: var(--color-primary);
+  width: 8px;
+  height: 12px;
+}
+.app-confetti i:nth-child(3n+2) {
+  background: var(--color-success);
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+@keyframes app-confetti-fall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translate3d(var(--dx, 0), var(--dy, 70vh), 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-inbox-loading .hs-ic {
     animation: none;
+  }
+  .app-confetti,
+  .app-confetti i {
+    animation: none;
+    display: none;
   }
 }

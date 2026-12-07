@@ -74,6 +74,12 @@
         '<span class="app-rate-body"><h2>' + esc(T('home.rate.t')) + '</h2><p>' + esc(T('home.rate.d')) + '</p></span>' +
         '<span class="app-go hs-flip">' + icon('arrow') + '</span>' +
       '</a>' +
+      '<div class="app-section-head"><h2>' + esc(T('home.health.t')) + '</h2></div>' +
+      '<a class="app-card app-teaser" href="/app/health.html">' +
+        '<span class="app-ic-round">' + icon('walk') + '</span>' +
+        '<span class="app-teaser-body"><h2>' + esc(T('home.health.t')) + '</h2><p>' + esc(T('home.health.d')) + '</p></span>' +
+        '<span class="app-go hs-flip">' + icon('arrow') + '</span>' +
+      '</a>' +
       '<div class="app-section-head"><h2>' + esc(T('home.stories.t')) + '</h2></div>' +
       '<a class="app-card app-teaser" href="/app/stories.html">' +
         '<span class="app-ic-round">' + icon('grid') + '</span>' +

@@ -104,6 +104,7 @@ demo_required=(
   app/dashboard.html
   app/inbox.html
   app/stories.html
+  app/health.html
   app/css/app.css
   app/js/i18n.js
   app/js/app.js
@@ -112,6 +113,8 @@ demo_required=(
   app/js/dashboard.js
   app/js/inbox.js
   app/js/stories.js
+  app/js/health.js
+  app/js/health-store.js
   app/js/places.js
   app/api/places.php
   app/api/inbox.php
@@ -239,6 +242,7 @@ if command -v node >/dev/null 2>&1; then
   for f in app/js/*.js "$THEME"/scripts/*.js; do
     node --check "$f" || { echo "javascript syntax error: $f" >&2; exit 1; }
   done
+  node scripts/tests/test_health_store.js || { echo "unit tests failed: node scripts/tests/test_health_store.js" >&2; exit 1; }
 else
   echo "node not found: skipping JavaScript syntax checks" >&2
 fi
