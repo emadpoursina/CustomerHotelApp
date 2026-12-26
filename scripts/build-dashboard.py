@@ -250,8 +250,8 @@ def ranges_sql(now, survey_id, columns):
 def resolve_columns(rows, survey_id):
     """rows: [title, sid, gid, qid] per question.
 
-    Returns eight slots: Q1–Q6, Q7, QDEPT. Score columns may be None after the
-    two-step survey (department + comment only). QDEPT is required.
+    Returns eight slots: Q1–Q6, Q7, QDEPT. Score columns may be None when
+    the survey has no ratings (department + comment only). QDEPT is required.
     """
     found = {}
     for title, sid, gid, qid in rows:

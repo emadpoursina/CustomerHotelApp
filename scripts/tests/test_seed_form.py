@@ -46,12 +46,17 @@ class TF_U07_Seed(unittest.TestCase):
         self.assertEqual(a, b)
         for item in a:
             self.assertIn(item['dept'], ('restaurant', 'reception', 'facilities', 'housekeeping'))
-            self.assertTrue(item['comment'] is None or re.match(r'^\[demo seed \d+\] synthetic comment$', item['comment']))
+            self.assertEqual(len(item['q']), 7)
+            self.assertTrue(all(1 <= v <= 5 for v in item['q'][:6]))
+            self.assertTrue(1 <= item['q'][6] <= 10)
+            self.assertEqual(len(item['comments']), 2)
+            for text in item['comments']:
+                self.assertTrue(text is None or re.match(r'^\[demo seed \d+\] synthetic comment$', text))
         langs = [x['lang'] for x in a]
         self.assertTrue('en' in langs and 'fa' in langs)
         depts = {x['dept'] for x in a}
         self.assertEqual(depts, {'restaurant', 'reception', 'facilities', 'housekeeping'})
-        empty = sum(1 for x in a if x['comment'] is None)
+        empty = sum(1 for x in a for t in x['comments'] if t is None)
         self.assertGreater(empty, 0)
 
 

@@ -91,7 +91,7 @@ ssh root@5.78.56.150 'cd /opt/hotel-survey && set -a && . ./.env && set +a && \
 
 ## Backups and restore
 
-The data on this server was restored on 2026-11-29 from the local backup `backups/prod-before-theme-20261106-114444.sql.gz` (3 responses). Data submitted on the old host after 2026-11-06 was not recovered. That snapshot predates the department step (QDEPT), so the live survey is the older two-question version until survey 420001 is re-imported (which deletes its responses).
+The data on this server was restored on 2026-11-29 from the local backup `backups/prod-before-theme-20261106-114444.sql.gz` (3 responses). Data submitted on the old host after 2026-11-06 was not recovered. That snapshot predates the department step (QDEPT), so the live survey is the older two-question version until survey 420001 is re-imported (`scripts/reimport-survey.py` keeps its responses).
 
 Manual backup on the server: `./scripts/backup-db.sh` (writes `backups/<db>-<timestamp>.sql.gz`). Copy backups off the server; it is the only copy otherwise.
 
@@ -106,7 +106,7 @@ To test a backup without touching live data, load it into a scratch database (`h
 
 ## Rebuilding the survey on an empty database
 
-The database volume starts empty. To put survey **420001** back from the repo `.lss` (this adds **QDEPT** and the four department cards; it deletes any existing 420001 responses):
+The database volume starts empty. To put survey **420001** back from the repo `.lss` (this adds **QDEPT** and the four department cards; existing 420001 responses are kept, matched by question code; back up first):
 
 ```bash
 ssh root@5.78.56.150

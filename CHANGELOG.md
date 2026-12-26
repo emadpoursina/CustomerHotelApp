@@ -3,6 +3,10 @@
 ## [Unreleased]
 ### Added
 - Guest services section is back on Home (six placeholder tiles that show "Coming soon").
+- Survey asks six 1–5 ratings, a 1–10 recommend question and two optional comments (liked / improve) after the department step.
+- `scripts/reimport-survey.py` keeps existing responses, and new response ids no longer reuse ids already in the feedback queue.
+### Removed
+- The single "What would you like to tell us?" comment.
 ### Changed
 - Navigation, Home, Nearby and survey icons are now larger and full colour (Fluent Emoji Flat, MIT, `app/img/icons/`). Small controls keep the line style.
 - Production moved from the ArvanCloud VPS to the shared server `5.78.56.150` at `https://kowsarsurvey.emadpoursina.me` (nginx behind Cloudflare). `docs/deployment.md` describes the new host, the first-deploy steps and theme registration.

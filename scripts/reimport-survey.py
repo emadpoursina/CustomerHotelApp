@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Wipe survey 420001 and reimport it from the repo .lss (includes QDEPT).
+"""Replace survey 420001 with the repo .lss (includes QDEPT) and keep its responses.
 
-Demo data only. LimeSurvey list-radio codes default to VARCHAR(5), which drops
+Existing responses are copied aside before the survey is deleted and put back afterwards with
+the same ids, matched by question code. Answers to questions that no longer exist are dropped,
+so run scripts/backup-db.sh first. LimeSurvey list-radio codes default to VARCHAR(5), which drops
 restaurant/reception/facilities/housekeeping, so this widens lime_answers.code
 before import. Run after a database wipe or when Rate skips the department cards.
 
@@ -15,6 +17,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -143,13 +146,71 @@ def ensure_qdept_answers():
     return codes
 
 
+def response_columns():
+    """Return (base columns, {question code: column}) of the live response table, or None if absent."""
+    table = "lime_survey_%d" % SID
+    cols = sql(
+        "SELECT column_name FROM information_schema.columns "
+        "WHERE table_schema=DATABASE() AND table_name='%s';" % table, capture=True).split()
+    if not cols:
+        return None
+    rows = sql("SELECT title, CONCAT(sid,'X',gid,'X',qid) FROM lime_questions "
+               "WHERE sid=%d AND parent_qid=0;" % SID, capture=True).splitlines()
+    by_code = {code: col for code, col in (r.split("\t") for r in rows if r) if col in cols}
+    return [c for c in cols if "X" not in c], by_code
+
+
+def count_rows(table):
+    return int(sql("SELECT COUNT(*) FROM `%s`;" % table, capture=True).strip())
+
+
+def keep_responses():
+    """Copy the response table aside. Returns (table, columns) or None when there is nothing to keep."""
+    columns = response_columns()
+    if columns is None:
+        return None
+    keep = "hotel_responses_keep_%s" % time.strftime("%Y%m%d%H%M%S")
+    sql("CREATE TABLE `%s` AS SELECT * FROM lime_survey_%d;" % (keep, SID))
+    if count_rows(keep) != count_rows("lime_survey_%d" % SID):
+        sys.exit("response copy %s is incomplete; survey not touched" % keep)
+    print("kept %d responses in %s" % (count_rows(keep), keep))
+    return keep, columns
+
+
+def restore_responses(kept):
+    """Put kept responses into the new response table, then drop the copy."""
+    keep, (old_base, old_codes) = kept
+    new_base, new_codes = response_columns()
+    pairs = [(c, c) for c in old_base if c in new_base]
+    pairs += [(new_codes[code], col) for code, col in old_codes.items() if code in new_codes]
+    sql("INSERT INTO lime_survey_%d (%s) SELECT %s FROM `%s`;" % (
+        SID, ", ".join("`%s`" % n for n, _ in pairs), ", ".join("`%s`" % o for _, o in pairs), keep))
+    if count_rows("lime_survey_%d" % SID) != count_rows(keep):
+        sys.exit("responses not fully restored; they are still in %s" % keep)
+    print("restored %d responses" % count_rows(keep))
+    sql("DROP TABLE `%s`;" % keep)
+
+
+def skip_used_response_ids():
+    """Start new ids after every id the feedback queue has seen.
+
+    The queue is unique per response id, so a reused id would inherit an old row's
+    department and its published/private state.
+    """
+    top = sql("SELECT GREATEST((SELECT COALESCE(MAX(id),0) FROM lime_survey_%d), "
+              "(SELECT COALESCE(MAX(response_id),0) FROM hotel_feedback_queue WHERE survey_id=%d));"
+              % (SID, SID), capture=True).strip()
+    sql("ALTER TABLE lime_survey_%d AUTO_INCREMENT = %d;" % (SID, int(top) + 1))
+    print("next response id:", int(top) + 1)
+
+
 def main():
     load_dotenv()
     if "--answers-only" in sys.argv:
         ensure_qdept_answers()
         return 0
     if "--yes" not in sys.argv:
-        sys.exit("refusing: this deletes survey 420001. Re-run with --yes")
+        sys.exit("refusing: this replaces survey 420001. Back up first, then re-run with --yes")
     user = os.environ.get("LS_ADMIN_USER")
     password = os.environ.get("LS_ADMIN_PASSWORD")
     if not user or not password:
@@ -165,6 +226,7 @@ def main():
     if not isinstance(key, str) or len(key) < 10:
         sys.exit("login failed")
 
+    kept = keep_responses()
     try:
         print("delete_survey:", rpc("delete_survey", [key, SID]))
         payload = base64.b64encode(open(LSS, "rb").read()).decode("ascii")
@@ -188,6 +250,9 @@ def main():
         "PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;" % (SID, SID)
     )
     print("widened QDEPT response column")
+    if kept:
+        restore_responses(kept)
+    skip_used_response_ids()
     ensure_qdept_answers()
     return 0
 
