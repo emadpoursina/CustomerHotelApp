@@ -5,6 +5,8 @@
 - Guest services section is back on Home (six placeholder tiles that show "Coming soon").
 - Survey asks six 1–5 ratings, a 1–10 recommend question and two optional comments (liked / improve) after the department step.
 - `scripts/reimport-survey.py` keeps existing responses, and new response ids no longer reuse ids already in the feedback queue.
+### Fixed
+- App pages load new CSS and JS right after a deploy (versioned links) instead of old copies cached by Cloudflare.
 ### Removed
 - The single "What would you like to tell us?" comment.
 ### Changed

@@ -1,0 +1,6 @@
+# Pages carry the versioned CSS/JS links (scripts/stamp-assets.py), so browsers must re-check them.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

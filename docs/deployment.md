@@ -53,6 +53,8 @@ DEPLOY_PORT=22
 
 `make deploy` does not pass arguments through; use `DEPLOY_ASSUME_YES=1` (or `./scripts/deploy.sh --yes`) to skip the prompt. Piping into the script is unreliable because the validation step reads stdin.
 
+Cloudflare caches `.css` and `.js` for four hours. `scripts/stamp-assets.py` (run by the deploy) adds a content version to those links in `app/*.html`, so a changed file is fetched at once. Commit the stamped pages.
+
 ### First deploy to a new server
 
 The deploy preflight refuses to run unless `DEPLOY_PATH` already holds `.env` and `docker-compose.yml`. On a fresh server:

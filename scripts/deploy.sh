@@ -26,6 +26,8 @@ fi
 : "${DEPLOY_PATH:?set DEPLOY_PATH in .env (for example /opt/hotel-survey)}"
 DEPLOY_PORT="${DEPLOY_PORT:-22}"
 
+# New URLs for changed CSS/JS, so Cloudflare and browsers do not serve old copies.
+python3 scripts/stamp-assets.py
 ./scripts/validate.sh
 
 # Preflight before anything is changed: SSH works and the target already holds a compose project with its own .env.
@@ -43,7 +45,7 @@ else
   [[ "$answer" == "deploy" ]] || { echo "aborted"; exit 1; }
 fi
 
-rsync -az --delete \
+rsync -az --delete --delay-updates \
   -e "ssh -p ${DEPLOY_PORT}" \
   --exclude '.git/' \
   --exclude '.env' \
@@ -60,8 +62,11 @@ rsync -az --delete \
   --exclude '.DS_Store' \
   ./ "${DEPLOY_HOST}:${DEPLOY_PATH}/"
 
+# LimeSurvey names its published theme copy (tmp/assets/<hash>) after the theme folder's modification time,
+# so the touch below gives the survey pages new CSS/JS URLs too.
+
 ssh -p "$DEPLOY_PORT" "$DEPLOY_HOST" \
-  "cd '${DEPLOY_PATH}' && docker compose up -d --build && docker compose ps"
+  "cd '${DEPLOY_PATH}' && touch limesurvey/themes/hotel-classic && docker compose up -d --build && docker compose ps"
 
 # Titles and texts only (never questions or responses). Runs on the server with its own .env.
 ssh -p "$DEPLOY_PORT" "$DEPLOY_HOST" \
