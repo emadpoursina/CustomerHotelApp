@@ -12,6 +12,7 @@ Source: the operator's brand board (2026-11-05). It replaces the earlier develop
 | Tagline (survey) | Your experience matters · تجربهٔ شما برای ما ارزشمند است |
 | Photo | `app/img/kowsar-hero.jpg`, cropped from the brand board (546×336). Replace with a high-resolution original when available |
 | Mark | Inline SVG: a pointed Persian arch over two wave lines (the lake). Defined in `app/js/app.js` (`mark`) and `views/subviews/hotel/icons.twig` (`mark`) |
+| Icons | Fluent Emoji Flat (Microsoft, MIT) in `app/img/icons/`, for navigation, services and categories. Small controls (menu, bell, arrows, search) use line icons |
 | Contact | None yet |
 
 ## Palette

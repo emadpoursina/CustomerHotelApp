@@ -1,7 +1,8 @@
 {#
   hotel-classic — shell icons (demo PRD §3, contracts/app-shell.md §2).
   Inline SVG paths copied from the app's icon set (app/js/app.js). stroke="currentColor",
-  aria-hidden. No icon font, no image file. Used by nav_bar.twig and footer.twig.
+  aria-hidden. No icon font. Used for the mark and small controls.
+  color(name): full-colour icon file from app/img/icons/ (Fluent Emoji Flat), same as HotelApp.colorIcon.
 #}
 {% macro icon(name, cls) %}
 {%- set paths = {
@@ -29,4 +30,8 @@
   'compass': '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'
 } -%}
 <svg class="hs-ic{% if cls %} {{ cls }}{% endif %}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{{- paths[name] is defined ? paths[name]|raw : '' -}}</svg>
+{% endmacro %}
+
+{% macro color(name) %}
+<img class="hs-ic-color" src="/app/img/icons/{{ name }}.svg" alt="" width="32" height="32">
 {% endmacro %}

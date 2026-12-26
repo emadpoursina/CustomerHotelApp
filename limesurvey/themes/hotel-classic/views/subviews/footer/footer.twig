@@ -32,10 +32,10 @@ body > article {
         <p class="hotel-notice" role="note" lang="{{ lang }}" dir="{{ aSurveyInfo.dir }}">{{ i18n.t('notice.placeholder', lang) }}</p>
     {% endif %}
     <nav class="hs-tabbar" aria-label="{{ i18n.t('nav.main', lang) }}" lang="{{ lang }}" dir="{{ aSurveyInfo.dir }}">
-        <a class="hs-tab" href="/app/index.html" data-pjax="false">{{ ic.icon('home') }}{{ i18n.t('tab.home', lang) }}</a>
-        <a class="hs-tab" href="/app/nearby.html" data-pjax="false">{{ ic.icon('pin') }}{{ i18n.t('tab.nearby', lang) }}</a>
-        <a class="hs-tab hs-tab-center" href="{{ rateHref }}" data-pjax="false" aria-current="page"><span class="hs-bubble">{{ ic.icon('star') }}</span>{{ i18n.t('tab.rate', lang) }}</a>
-        <a class="hs-tab" href="/app/dashboard.html" data-pjax="false">{{ ic.icon('chart') }}{{ i18n.t('tab.dash', lang) }}</a>
-        <a class="hs-tab" href="/app/health.html" data-pjax="false">{{ ic.icon('walk') }}{{ i18n.t('tab.health', lang) }}</a>
+        <a class="hs-tab" href="/app/index.html" data-pjax="false">{{ ic.color('home') }}{{ i18n.t('tab.home', lang) }}</a>
+        <a class="hs-tab" href="/app/nearby.html" data-pjax="false">{{ ic.color('nearby') }}{{ i18n.t('tab.nearby', lang) }}</a>
+        <a class="hs-tab hs-tab-center" href="{{ rateHref }}" data-pjax="false" aria-current="page"><span class="hs-bubble">{{ ic.color('rate') }}</span>{{ i18n.t('tab.rate', lang) }}</a>
+        <a class="hs-tab" href="/app/dashboard.html" data-pjax="false">{{ ic.color('dashboard') }}{{ i18n.t('tab.dash', lang) }}</a>
+        <a class="hs-tab" href="/app/health.html" data-pjax="false">{{ ic.color('health') }}{{ i18n.t('tab.health', lang) }}</a>
     </nav>
 {% endif %}

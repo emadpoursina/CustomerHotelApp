@@ -108,7 +108,7 @@
     }
     var rows = list.map(function (p) {
       return '<button class="app-card app-place" type="button" data-id="' + esc(p.id) + '">' +
-        '<span class="app-ic-square">' + icon(P.CAT_ICON[p.category]) + '</span>' +
+        '<span class="app-ic-square">' + HotelApp.colorIcon(P.CAT_ICON[p.category]) + '</span>' +
         '<span class="app-place-main"><h3>' + esc(p.name[lang()]) + '</h3>' +
           '<span class="app-meta">' + meta(p) + '</span></span>' +
         '<span class="app-chev hs-flip">' + icon('chev') + '</span>' +
@@ -140,7 +140,7 @@
       '</div>' +
       '<div class="app-chips" role="group" aria-label="' + esc(T('n.all')) + '">' + CATS.map(function (c) {
         return '<button class="app-chip" type="button" data-cat="' + c + '" aria-pressed="' + (state.cat === c) + '">' +
-          '<span class="app-chip-v">' + icon(P.CAT_ICON[c]) + esc(T(P.CAT_KEY[c])) + '</span></button>';
+          '<span class="app-chip-v">' + HotelApp.colorIcon(P.CAT_ICON[c]) + esc(T(P.CAT_KEY[c])) + '</span></button>';
       }).join('') + '</div>' +
       '<div class="app-toolbar">' +
         '<button class="app-toggle" type="button" id="openT" role="switch" aria-checked="' + state.open + '"><span class="app-switch"></span>' + esc(T('n.open')) + '</button>' +
@@ -199,7 +199,7 @@
       rows += '<div class="app-info-row">' + icon('phone') + '<span dir="ltr">' + esc(p.phone_display) + '</span></div>';
     }
     return '<div class="app-handle"></div>' +
-      '<div class="app-sheet-head"><span class="app-ic-square">' + icon(P.CAT_ICON[p.category]) + '</span>' +
+      '<div class="app-sheet-head"><span class="app-ic-square">' + HotelApp.colorIcon(P.CAT_ICON[p.category]) + '</span>' +
         '<div><div class="app-label">' + esc(T(P.CAT_KEY[p.category])) + '</div>' +
         '<h2 id="hs-sheet-title">' + esc(p.name[l]) + '</h2></div></div>' +
       '<div class="app-meta app-sheet-meta">' +

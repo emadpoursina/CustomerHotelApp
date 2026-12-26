@@ -8,6 +8,7 @@
   var T = window.HotelI18n.t;
   var num = window.HotelI18n.num;
   var icon = HotelApp.icon;
+  var colorIcon = HotelApp.colorIcon;
   var P = window.HotelPlaces;
   var esc = P.esc;
   var places = null;
@@ -45,7 +46,7 @@
     }
     return '<div class="app-hscroll">' + items.map(function (p) {
       return '<a class="app-card app-mini" href="/app/nearby.html#place=' + encodeURIComponent(String(p.id)) + '">' +
-        '<span class="app-mini-top"><span class="app-ic-square sm">' + icon(P.CAT_ICON[p.category]) + '</span>' +
+        '<span class="app-mini-top"><span class="app-ic-square sm">' + colorIcon(P.CAT_ICON[p.category]) + '</span>' +
         '<span class="app-label">' + esc(T(P.CAT_KEY[p.category])) + '</span></span>' +
         '<h3>' + esc(p.name[lang()]) + '</h3>' +
         '<span class="app-meta"><span>' + esc(P.distance(p.distance_m)) + '</span>' + pill(p) + '</span>' +
@@ -53,7 +54,7 @@
     }).join('') + '</div>';
   }
 
-  var SERVICES = [['sparkle', 'qa.room'], ['bed', 'qa.house'], ['wifi', 'qa.wifi'], ['clock', 'qa.late'], ['key', 'qa.concierge'], ['leaf', 'qa.spa']];
+  var SERVICES = [['service', 'qa.room'], ['housekeeping', 'qa.house'], ['wifi', 'qa.wifi'], ['checkout', 'qa.late'], ['concierge', 'qa.concierge'], ['spa', 'qa.spa']];
 
   function render(main) {
     if (!main) {
@@ -70,19 +71,23 @@
         '</div>' +
       '</section>' +
       '<a class="app-card app-rate" href="' + HotelApp.SURVEY_URL + '">' +
-        '<span class="app-ic-round">' + icon('star') + '</span>' +
+        '<span class="app-ic-round">' + colorIcon('rate') + '</span>' +
         '<span class="app-rate-body"><h2>' + esc(T('home.rate.t')) + '</h2><p>' + esc(T('home.rate.d')) + '</p></span>' +
         '<span class="app-go hs-flip">' + icon('arrow') + '</span>' +
       '</a>' +
+      '<div class="app-section-head"><h2>' + esc(T('home.services')) + '</h2></div>' +
+      '<div class="app-qa-grid">' + SERVICES.map(function (s) {
+        return '<button class="app-qa" type="button" data-soon><span class="app-qa-ic">' + colorIcon(s[0]) + '</span>' + esc(T(s[1])) + '</button>';
+      }).join('') + '</div>' +
       '<div class="app-section-head"><h2>' + esc(T('home.health.t')) + '</h2></div>' +
       '<a class="app-card app-teaser" href="/app/health.html">' +
-        '<span class="app-ic-round">' + icon('walk') + '</span>' +
+        '<span class="app-ic-round">' + colorIcon('health') + '</span>' +
         '<span class="app-teaser-body"><h2>' + esc(T('home.health.t')) + '</h2><p>' + esc(T('home.health.d')) + '</p></span>' +
         '<span class="app-go hs-flip">' + icon('arrow') + '</span>' +
       '</a>' +
       '<div class="app-section-head"><h2>' + esc(T('home.stories.t')) + '</h2></div>' +
       '<a class="app-card app-teaser" href="/app/stories.html">' +
-        '<span class="app-ic-round">' + icon('grid') + '</span>' +
+        '<span class="app-ic-round">' + colorIcon('stories') + '</span>' +
         '<span class="app-teaser-body"><h2>' + esc(T('home.stories.t')) + '</h2><p>' + esc(T('home.stories.d')) + '</p></span>' +
         '<span class="app-go hs-flip">' + icon('arrow') + '</span>' +
       '</a>' +

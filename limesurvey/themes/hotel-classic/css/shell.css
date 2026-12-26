@@ -183,6 +183,13 @@ body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Full-colour icons (app/img/icons/, Fluent Emoji Flat). */
+.hs-ic-color {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
 [dir="rtl"] .hs-flip {
   transform: scaleX(-1);
 }
@@ -324,12 +331,6 @@ body {
 [dir="rtl"] .hs-drawer .hs-d-item[aria-current="page"] {
   box-shadow: inset -3px 0 0 var(--color-accent);
 }
-.hs-d-item .hs-ic {
-  color: var(--color-text-muted);
-}
-.hs-d-item[aria-current="page"] .hs-ic {
-  color: var(--color-primary);
-}
 .hs-drawer .hs-soon {
   margin-inline-start: auto;
   padding: 2px var(--space-2);
@@ -357,9 +358,9 @@ body {
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
-.hs-d-label .hs-ic {
-  width: 18px;
-  height: 18px;
+.hs-d-label .hs-ic-color {
+  width: 24px;
+  height: 24px;
 }
 :lang(fa) .hs-drawer .hs-d-label {
   letter-spacing: 0;
@@ -471,11 +472,11 @@ body {
   box-shadow: var(--shadow-raised);
 }
 .hs-tab-center[aria-current="page"] .hs-bubble {
-  background: var(--color-accent);
-  color: var(--color-primary);
+  border-color: var(--color-accent);
 }
-.hs-tab-center .hs-bubble .hs-ic {
-  color: inherit;
+.hs-tab-center .hs-bubble .hs-ic-color {
+  width: 32px;
+  height: 32px;
 }
 
 /* ---- Toast (above the tab bar, auto-hides after 2 s) ---- */

@@ -1,7 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Guest services section is back on Home (six placeholder tiles that show "Coming soon").
 ### Changed
+- Navigation, Home, Nearby and survey icons are now larger and full colour (Fluent Emoji Flat, MIT, `app/img/icons/`). Small controls keep the line style.
 - Production moved from the ArvanCloud VPS to the shared server `5.78.56.150` at `https://kowsarsurvey.emadpoursina.me` (nginx behind Cloudflare). `docs/deployment.md` describes the new host, the first-deploy steps and theme registration.
 
 ## [0.3.1] - 2026-12-07

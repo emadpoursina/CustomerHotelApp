@@ -742,9 +742,9 @@ iframe {
   color: var(--color-primary);
 }
 
-.hs-facts .hs-ic {
-  width: 16px;
-  height: 16px;
+.hs-facts .hs-ic-color {
+  width: 22px;
+  height: 22px;
 }
 
 .hs-lang-note {
@@ -1090,9 +1090,9 @@ html:lang(fa) #limesurvey .hotel-done-text h2 {
   color: var(--color-primary);
 }
 
-.hotel-done-btn .hs-ic {
-  width: 20px;
-  height: 20px;
+.hotel-done-btn .hs-ic-color {
+  width: 26px;
+  height: 26px;
 }
 
 .hotel-done-btn-primary,
@@ -1101,10 +1101,6 @@ html:lang(fa) #limesurvey .hotel-done-text h2 {
   border-color: var(--color-primary);
   color: var(--color-on-primary);
   box-shadow: 0 6px 16px color-mix(in srgb, var(--color-primary) 22%, transparent);
-}
-
-.hotel-done-btn-primary .hs-ic {
-  color: var(--color-accent);
 }
 
 .hotel-done-btn:focus-visible {

@@ -129,3 +129,9 @@ On 2026-11-29 the theme was registered directly in the database instead, because
 - `lime_surveys.template` and the survey's `lime_template_configuration` row for sid 420001 set to `hotel-classic`.
 
 After any theme change, clear the cache: `docker compose exec -T limesurvey sh -c 'rm -rf /var/www/html/tmp/runtime/cache/* /var/www/html/tmp/runtime/twig_cache/*'`.
+
+LimeSurvey also serves a published copy of the theme's CSS and scripts from `tmp/assets/`, and `make deploy` does not refresh it. After a change to the theme's `css/` or `scripts/`, remove that copy (it is generated again on the next page view):
+
+```bash
+docker compose exec -T limesurvey sh -c 'for f in /var/www/html/tmp/assets/*/css/shell.css; do [ -f "$f" ] && rm -rf "${f%/css/shell.css}"; done'
+```

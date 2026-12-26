@@ -35,20 +35,20 @@
             <div class="hs-d-place">{{ i18n.t('brand.place', lang) }}</div>
         </header>
         <nav class="hs-d-nav">
-            <a class="hs-d-item" href="/app/index.html" data-pjax="false">{{ ic.icon('home') }}{{ i18n.t('tab.home', lang) }}</a>
-            <a class="hs-d-item" href="{{ rateHref }}" data-pjax="false" aria-current="page">{{ ic.icon('star') }}{{ i18n.t('title.rate', lang) }}</a>
-            <a class="hs-d-item" href="/app/nearby.html" data-pjax="false">{{ ic.icon('pin') }}{{ i18n.t('tab.nearby', lang) }}</a>
-            <a class="hs-d-item" href="/app/dashboard.html" data-pjax="false">{{ ic.icon('chart') }}{{ i18n.t('tab.dash', lang) }}</a>
-            <a class="hs-d-item" href="/app/health.html" data-pjax="false">{{ ic.icon('walk') }}{{ i18n.t('tab.health', lang) }}</a>
-            <a class="hs-d-item" href="/app/stories.html" data-pjax="false">{{ ic.icon('grid') }}{{ i18n.t('tab.stories', lang) }}</a>
+            <a class="hs-d-item" href="/app/index.html" data-pjax="false">{{ ic.color('home') }}{{ i18n.t('tab.home', lang) }}</a>
+            <a class="hs-d-item" href="{{ rateHref }}" data-pjax="false" aria-current="page">{{ ic.color('rate') }}{{ i18n.t('title.rate', lang) }}</a>
+            <a class="hs-d-item" href="/app/nearby.html" data-pjax="false">{{ ic.color('nearby') }}{{ i18n.t('tab.nearby', lang) }}</a>
+            <a class="hs-d-item" href="/app/dashboard.html" data-pjax="false">{{ ic.color('dashboard') }}{{ i18n.t('tab.dash', lang) }}</a>
+            <a class="hs-d-item" href="/app/health.html" data-pjax="false">{{ ic.color('health') }}{{ i18n.t('tab.health', lang) }}</a>
+            <a class="hs-d-item" href="/app/stories.html" data-pjax="false">{{ ic.color('stories') }}{{ i18n.t('tab.stories', lang) }}</a>
             <div class="hs-d-sep"></div>
-            <button class="hs-d-item" type="button" data-soon>{{ ic.icon('bed') }}{{ i18n.t('d.mystay', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
-            <button class="hs-d-item" type="button" data-soon>{{ ic.icon('sparkle') }}{{ i18n.t('d.room', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
-            <button class="hs-d-item" type="button" data-soon>{{ ic.icon('wifi') }}{{ i18n.t('d.wifi', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
-            <button class="hs-d-item" type="button" data-soon>{{ ic.icon('gear') }}{{ i18n.t('d.settings', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
+            <button class="hs-d-item" type="button" data-soon>{{ ic.color('stay') }}{{ i18n.t('d.mystay', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
+            <button class="hs-d-item" type="button" data-soon>{{ ic.color('service') }}{{ i18n.t('d.room', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
+            <button class="hs-d-item" type="button" data-soon>{{ ic.color('wifi') }}{{ i18n.t('d.wifi', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
+            <button class="hs-d-item" type="button" data-soon>{{ ic.color('settings') }}{{ i18n.t('d.settings', lang) }}<span class="hs-soon">{{ i18n.t('d.soon', lang) }}</span></button>
             <div class="hs-d-sep"></div>
             <div class="hs-d-lang">
-                <div class="hs-d-label">{{ ic.icon('globe') }}{{ i18n.t('d.lang', lang) }}</div>
+                <div class="hs-d-label">{{ ic.color('language') }}{{ i18n.t('d.lang', lang) }}</div>
                 {% if lockState == 'welcome' %}
                     <div class="hs-seg" role="group" aria-label="{{ i18n.t('d.lang', lang) }}">
                         <a href="{{ aSurveyInfo.surveyUrl }}{{ langSep }}lang=en" lang="en" dir="ltr" data-pjax="false"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>

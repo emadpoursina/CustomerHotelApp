@@ -50,6 +50,11 @@
     return '<svg class="hs-ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P[name] || '') + '</svg>';
   }
 
+  // Full-colour icon (Fluent Emoji Flat, app/img/icons/). Decorative: always sits next to a text label.
+  function colorIcon(name) {
+    return '<img class="hs-ic-color" src="/app/img/icons/' + name + '.svg" alt="" width="32" height="32">';
+  }
+
   var T = function (k) { return window.HotelI18n.t.apply(null, arguments); };
   var state = { route: 'home', screen: null };
 
@@ -100,20 +105,20 @@
           '<div class="hs-d-place">' + T('brand.place') + '</div>' +
         '</header>' +
         '<nav class="hs-d-nav">' +
-          '<a class="hs-d-item" href="/app/index.html"' + cur('home') + '>' + icon('home') + T('tab.home') + '</a>' +
-          '<a class="hs-d-item" href="' + SURVEY_URL + '"' + cur('rate') + '>' + icon('star') + T('title.rate') + '</a>' +
-          '<a class="hs-d-item" href="/app/nearby.html"' + cur('nearby') + '>' + icon('pin') + T('tab.nearby') + '</a>' +
-          '<a class="hs-d-item" href="/app/dashboard.html"' + cur('dash') + '>' + icon('chart') + T('tab.dash') + '</a>' +
-          '<a class="hs-d-item" href="/app/health.html"' + cur('health') + '>' + icon('walk') + T('tab.health') + '</a>' +
-          '<a class="hs-d-item" href="/app/stories.html"' + cur('stories') + '>' + icon('grid') + T('tab.stories') + '</a>' +
+          '<a class="hs-d-item" href="/app/index.html"' + cur('home') + '>' + colorIcon('home') + T('tab.home') + '</a>' +
+          '<a class="hs-d-item" href="' + SURVEY_URL + '"' + cur('rate') + '>' + colorIcon('rate') + T('title.rate') + '</a>' +
+          '<a class="hs-d-item" href="/app/nearby.html"' + cur('nearby') + '>' + colorIcon('nearby') + T('tab.nearby') + '</a>' +
+          '<a class="hs-d-item" href="/app/dashboard.html"' + cur('dash') + '>' + colorIcon('dashboard') + T('tab.dash') + '</a>' +
+          '<a class="hs-d-item" href="/app/health.html"' + cur('health') + '>' + colorIcon('health') + T('tab.health') + '</a>' +
+          '<a class="hs-d-item" href="/app/stories.html"' + cur('stories') + '>' + colorIcon('stories') + T('tab.stories') + '</a>' +
           '<div class="hs-d-sep"></div>' +
-          '<button class="hs-d-item" type="button" data-soon>' + icon('bed') + T('d.mystay') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
-          '<button class="hs-d-item" type="button" data-soon>' + icon('sparkle') + T('d.room') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
-          '<button class="hs-d-item" type="button" data-soon>' + icon('wifi') + T('d.wifi') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
-          '<button class="hs-d-item" type="button" data-soon>' + icon('gear') + T('d.settings') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
+          '<button class="hs-d-item" type="button" data-soon>' + colorIcon('stay') + T('d.mystay') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
+          '<button class="hs-d-item" type="button" data-soon>' + colorIcon('service') + T('d.room') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
+          '<button class="hs-d-item" type="button" data-soon>' + colorIcon('wifi') + T('d.wifi') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
+          '<button class="hs-d-item" type="button" data-soon>' + colorIcon('settings') + T('d.settings') + '<span class="hs-soon">' + T('d.soon') + '</span></button>' +
           '<div class="hs-d-sep"></div>' +
           '<div class="hs-d-lang">' +
-            '<div class="hs-d-label">' + icon('globe') + T('d.lang') + '</div>' +
+            '<div class="hs-d-label">' + colorIcon('language') + T('d.lang') + '</div>' +
             '<div class="hs-seg" role="group" aria-label="' + T('d.lang') + '">' +
               '<button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">English</button>' +
               '<button type="button" data-lang="fa" aria-pressed="' + (lang === 'fa') + '" lang="fa">فارسی</button>' +
@@ -123,11 +128,11 @@
         '<footer class="hs-d-foot">' + T('demo') + '</footer>' +
       '</aside>' +
       '<nav class="hs-tabbar" aria-label="' + T('nav.main') + '">' +
-        '<a class="hs-tab" href="/app/index.html"' + cur('home') + '>' + icon('home') + T('tab.home') + '</a>' +
-        '<a class="hs-tab" href="/app/nearby.html"' + cur('nearby') + '>' + icon('pin') + T('tab.nearby') + '</a>' +
-        '<a class="hs-tab hs-tab-center" href="' + SURVEY_URL + '"' + cur('rate') + '><span class="hs-bubble">' + icon('star') + '</span>' + T('tab.rate') + '</a>' +
-        '<a class="hs-tab" href="/app/dashboard.html"' + cur('dash') + '>' + icon('chart') + T('tab.dash') + '</a>' +
-        '<a class="hs-tab" href="/app/health.html"' + cur('health') + '>' + icon('walk') + T('tab.health') + '</a>' +
+        '<a class="hs-tab" href="/app/index.html"' + cur('home') + '>' + colorIcon('home') + T('tab.home') + '</a>' +
+        '<a class="hs-tab" href="/app/nearby.html"' + cur('nearby') + '>' + colorIcon('nearby') + T('tab.nearby') + '</a>' +
+        '<a class="hs-tab hs-tab-center" href="' + SURVEY_URL + '"' + cur('rate') + '><span class="hs-bubble">' + colorIcon('rate') + '</span>' + T('tab.rate') + '</a>' +
+        '<a class="hs-tab" href="/app/dashboard.html"' + cur('dash') + '>' + colorIcon('dashboard') + T('tab.dash') + '</a>' +
+        '<a class="hs-tab" href="/app/health.html"' + cur('health') + '>' + colorIcon('health') + T('tab.health') + '</a>' +
       '</nav>' +
       '<div class="hs-toast" id="hs-toast" role="status" aria-live="polite" data-soon-text="' + T('soon') + '">' + icon('info') + '<span class="hs-toast-text"></span></div>';
 
@@ -207,6 +212,7 @@
   window.HotelApp = {
     SURVEY_URL: SURVEY_URL,
     icon: icon,
+    colorIcon: colorIcon,
     brandNames: brandNames,
     renderShell: renderShell,
     applyLang: applyLang,

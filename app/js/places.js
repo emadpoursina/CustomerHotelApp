@@ -13,7 +13,7 @@
   var DEMO_URL = '/app/data/places.json';
   var WEEK = 10080;
   var DAY = 1440;
-  var CAT_ICON = { restaurant: 'food', cafe: 'cafe', poi: 'poi', all: 'all' };
+  var CAT_ICON = { restaurant: 'restaurant', cafe: 'cafe', poi: 'attraction', all: 'all' };
   var CAT_KEY = { restaurant: 'n.restaurant', cafe: 'n.cafe', poi: 'n.poi', all: 'n.all' };
   var promise = null;
 

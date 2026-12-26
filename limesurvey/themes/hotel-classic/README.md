@@ -17,7 +17,7 @@ The theme extends the stock `vanilla` theme of LimeSurvey CE 6.17.18. It is moun
 | `scripts/custom.js` | Welcome-screen language alignment with the app preference (no redirect once per session any more) |
 | `fonts/<family>/` | WOFF2 files and each family's `OFL.txt` |
 | `views/subviews/hotel/i18n.twig` | Every theme string in English and Persian, the `t()` and `digits()` macros. Shell keys are identical to `app/js/i18n.js` |
-| `views/subviews/hotel/icons.twig` | Inline SVG icons for the shell (no icon font, no image file) |
+| `views/subviews/hotel/icons.twig` | `icon()`: inline SVG for the mark and small controls. `color()`: full-colour icon files from `app/img/icons/`, shared with the app |
 | `views/subviews/hotel/brand.twig` | Wordmark, bilingual names and tagline macros |
 | `views/subviews/header/nav_bar.twig` | App bar, drawer, scrim and toast. The drawer language switch depends on the screen (see below) |
 | `views/subviews/footer/footer.twig` | Vanilla footer comment kept, plus the placeholder notice and the five-tab bar (Rate current) |
